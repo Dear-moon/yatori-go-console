@@ -197,6 +197,9 @@ func studyAccount(ctx context.Context, setting config.Setting, user config.User,
 			if err := StudyMastery(ctx, setting, user, client, course, output); err != nil {
 				return err
 			}
+			if err := StudyAssignments(ctx, setting, user, client, course, output); err != nil {
+				return err
+			}
 		}
 	}
 	return nil
